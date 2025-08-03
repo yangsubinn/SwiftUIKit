@@ -1,5 +1,5 @@
 //
-//  backgroundDimmerView.swift
+//  ShadeView.swift
 //  SwiftUIKit
 //
 //  Created by 양수빈 on 2023/07/22.
@@ -7,21 +7,26 @@
 
 import SwiftUI
 
-struct BackgroundDimmerView: View {
-    @Binding private var isPresented: Bool
+struct ShadeView: View {
     
-    init(isPresented: Binding<Bool>) {
+    @Binding private var isPresented: Bool
+    let enableTouch: Bool
+    
+    init(isPresented: Binding<Bool>, enableTouch: Bool = true) {
         self._isPresented = isPresented
+        self.enableTouch = enableTouch
     }
     
     var body: some View {
-        Color.black
-            .opacity(isPresented ? 0.2 : 0)
+        Color.gray
+            .opacity(isPresented ? 0.7 : 0)
             .edgesIgnoringSafeArea(.all)
             .transition(.opacity.animation(.easeInOut))
             .animation(.easeInOut(duration: 0.2), value: self.isPresented)
             .onTapGesture {
-                isPresented.toggle()
+                if enableTouch {
+                    withAnimation { isPresented.toggle() }
+                }
             }
     }
 }

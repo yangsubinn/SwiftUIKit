@@ -27,7 +27,7 @@ struct BottomSheet<Content: View>: View {
     
     var body: some View {
         ZStack(alignment: .bottom) {
-            BackgroundDimmerView(isPresented: $isShowing)
+            ShadeView(isPresented: $isShowing)
             
             VStack {
                 Rectangle()

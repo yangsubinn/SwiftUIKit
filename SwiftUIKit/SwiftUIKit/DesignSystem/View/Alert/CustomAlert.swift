@@ -34,7 +34,7 @@ struct CustomAlert : View {
     
     var body: some View {
         ZStack {
-            BackgroundDimmerView(isPresented: $isPresented)
+            ShadeView(isPresented: $isPresented)
             
             VStack(spacing: 20) {
                 Spacer()

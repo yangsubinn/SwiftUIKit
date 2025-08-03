@@ -10,32 +10,43 @@ import ComposableArchitecture
 
 struct ContentView: View {
     
+    @State var isPresented: Bool = false
+    
     var body: some View {
         NavigationStack {
-            VStack(spacing: 60) {
+            ZStack {
+                ShadeView(isPresented: $isPresented)
                 
-                Text("SwiftUIKit")
-                    .font(.largeTitle)
-                
-                VStack(spacing: 30) {
+                VStack(spacing: 60) {
                     
-                    NavigationLink(destination: ButtonTestView()) {
-                        Text("CustomButton")
-                    }
-                    
-                    NavigationLink(destination: TextFieldTestView(
-                        store: Store(initialState: TextFieldFeature.State(),
-                                     reducer: TextFieldFeature())
-                    )) {
-                        Text("CustomTextField")
-                    }
-                    
-                    NavigationLink(destination: BottomSheetTestView()) {
-                        Text("BottomSheet")
-                    }
-                    
-                    NavigationLink(destination: AlertTestView()) {
-                        Text("Alert")
+                    VStack(spacing: 30) {
+                        
+                        NavigationLink(destination: ButtonTestView()) {
+                            Text("CustomButton")
+                        }
+                        
+                        NavigationLink(destination: TextFieldTestView(
+                            store: Store(initialState: TextFieldFeature.State(),
+                                         reducer: TextFieldFeature())
+                        )) {
+                            Text("CustomTextField")
+                        }
+                        
+                        NavigationLink(destination: BottomSheetTestView()) {
+                            Text("BottomSheet")
+                        }
+                        
+                        NavigationLink(destination: AlertTestView()) {
+                            Text("Alert")
+                        }
+                        
+                        NavigationLink(destination: ActionSheetTestView()) {
+                            Text("Action Sheet")
+                        }
+                        
+                        Button("ShadeView") {
+                            isPresented .toggle()
+                        }
                     }
                 }
             }
